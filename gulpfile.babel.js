@@ -16,7 +16,6 @@ import path from 'path';
 import exec from 'child_process';
 import gulp from 'gulp';
 import webpack from 'webpack';
-import fse from 'fs-extra';
 import postcss from 'gulp-postcss';
 import atImport from 'postcss-import';
 import colorHexAlpha from 'postcss-color-hex-alpha';
@@ -24,7 +23,6 @@ import discardComments from 'postcss-discard-comments';
 import rename from 'gulp-rename';
 import autoprefixer from 'autoprefixer';
 import replace from 'gulp-replace';
-import { simpleGit } from 'simple-git';
 import { create as bsCreate } from 'browser-sync';
 
 const browserSync = bsCreate();
@@ -259,12 +257,13 @@ export const buildAssets = gulp.parallel(
   buildManifest,
 );
 
+function createSymlink(target, link) {
+  fs.symlinkSync(path.relative(path.dirname(link), target), link);
+}
+
 export function createSymlinks(done) {
-  fse.ensureSymlinkSync(targetPaths.htmlRoot, linkTargets.htmlLink);
-  fse.ensureSymlinkSync(
-    targetPaths.serviceworkerRoot,
-    linkTargets.serviceworkerLink,
-  );
+  createSymlink(targetPaths.htmlRoot, linkTargets.htmlLink);
+  createSymlink(targetPaths.serviceworkerRoot, linkTargets.serviceworkerLink);
   done();
 }
 
@@ -292,112 +291,9 @@ export const dev = gulp.series(build, () => {
   gulp.watch(sourcePaths.css, buildCss);
 });
 
-export function getCurrent(done) {
-  const releaseRepo = 'https://github.com/dwst/dwst.github.io.git';
-  simpleGit()
-    .clone(releaseRepo, releaseBase)
-    .then(() => done())
-    .catch((err) => {
-      throw err;
-    });
-}
-
-export function ungitCurrent() {
-  return remove(path.join(releaseBase, '.git'));
-}
-
-export const getOldStuff = gulp.series(deleteRelease, getCurrent, ungitCurrent);
-
-export function addNewStuff() {
-  return gulp
-    .src(path.join(buildBase, '**/*'), { encoding: false })
-    .pipe(gulp.dest(releaseBase));
-}
-
 export function deleteRelease() {
   return remove(releaseBase);
 }
-
-function getStableReleases() {
-  return fs
-    .readdirSync(releaseBase)
-    .map((name) => {
-      if (fs.lstatSync(path.join(releaseBase, name)).isDirectory() === false) {
-        // not a directory
-        return null;
-      }
-      if (name.startsWith('2.') === false) {
-        // not a release directory
-        return null;
-      }
-      if (name.includes('-')) {
-        // not a stable release directory
-        return null;
-      }
-      return name;
-    })
-    .filter((x) => x);
-}
-
-function compareVersions(a, b) {
-  if (a.includes('-') || b.includes('-')) {
-    throw new Error('Cannot compare unstable version numbers');
-  }
-  const [aMajor, aMinor, aPatch] = a.split('.').map((x) => parseInt(x, 10));
-  const [bMajor, bMinor, bPatch] = b.split('.').map((x) => parseInt(x, 10));
-  if (aMajor > bMajor) {
-    return -1;
-  }
-  if (bMajor > aMajor) {
-    return 1;
-  }
-  if (aMinor > bMinor) {
-    return -1;
-  }
-  if (bMinor > aMinor) {
-    return 1;
-  }
-  if (aPatch > bPatch) {
-    return -1;
-  }
-  if (bPatch > aPatch) {
-    return 1;
-  }
-  return 0;
-}
-
-function latestRelease() {
-  const stableReleases = getStableReleases();
-  stableReleases.sort(compareVersions);
-  return stableReleases[0];
-}
-
-function updateLink(target, link) {
-  try {
-    fs.unlinkSync(link);
-  } catch (error) {
-    if (error.code !== 'ENOENT') {
-      throw error;
-    }
-  }
-  fse.ensureSymlinkSync(target, link);
-}
-
-export function updateReleaseSymlinks(done) {
-  const releaseLinks = formLinkTargets(releaseBase);
-  const latest = latestRelease();
-  const releasePath = path.join(releaseBase, latest);
-  const [, releaseTargets] = formTargets(releasePath);
-  updateLink(releaseTargets.htmlRoot, releaseLinks.htmlLink);
-  updateLink(releaseTargets.serviceworkerRoot, releaseLinks.serviceworkerLink);
-  done();
-}
-
-export const buildRelease = gulp.series(
-  gulp.parallel(getOldStuff, buildWithoutLinks),
-  addNewStuff,
-  updateReleaseSymlinks,
-);
 
 export const clean = gulp.parallel(deleteBuild, deleteRelease);
 

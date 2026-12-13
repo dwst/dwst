@@ -8,10 +8,10 @@ export default [
   {
     ignores: ['build/**', 'release/**', '.yarn/**'],
   },
-  { files: ['**/*.js'], ...js.configs.recommended },
-  { files: ['**/*.js'], ...importX.errors },
+  { files: ['**/*.js', 'tools/**/*.mjs'], ...js.configs.recommended },
+  { files: ['**/*.js', 'tools/**/*.mjs'], ...importX.errors },
   {
-    files: ['**/*.js'],
+    files: ['**/*.js', 'tools/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
@@ -121,7 +121,12 @@ export default [
     },
   },
   {
-    files: ['gulpfile.babel.js', 'test/**/*.js', '**/test/**/*.js'],
+    files: [
+      'gulpfile.babel.js',
+      'tools/**/*.mjs',
+      'test/**/*.js',
+      '**/test/**/*.js',
+    ],
     languageOptions: {
       globals: globals.node,
     },

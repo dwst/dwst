@@ -12,7 +12,7 @@ Node version is pinned in `.nvmrc` (v22). Use `yarn` (not npm) — `yarn.lock` i
 
 ```
 yarn build            # gulp build → ./build/<version>/
-yarn build:release    # gulp buildRelease → clones dwst.github.io and merges into ./release/
+yarn build:release    # gulp build + tools/release.mjs → clones dwst.github.io and merges into ./release/
 yarn lint             # runs lint:js, lint:css, lint:html, lint:knip, lint:format
 yarn lint:js          # eslint CLI (flat config, owns its own file globs)
 yarn test             # mocha via @babel/register, runs test/test.js
@@ -66,7 +66,7 @@ Throw subclasses of `DwstError` (`types/errors/`). `dwst.js` installs a global `
 
 `gulpfile.babel.js` is the single source of truth. It bundles app JS and the service worker through webpack+babel into `build/<version>/scripts/`, runs CSS through postcss (`postcss-import`, `postcss-sprites`, `colorHexAlpha`, `autoprefixer`, `discardComments`) into `build/<version>/styles/`, rewrites the HTML `<base href>` to the versioned path, and symlinks `build/index.html` and `build/service_worker.js` to the versioned files. Sprites are generated from `dwst/sprites/*.png`.
 
-`buildRelease` clones the live `dwst.github.io` repo into `./release/`, overlays the new version, and updates `release/index.html` / `release/service_worker.js` symlinks to point at the highest stable `2.x.y` directory found there. Multiple versions coexist in the release tree on purpose — the pipeline is additive only, with no path that removes or deprecates an old version directory. Every release ever published remains permanently reachable at `dwst.github.io/<version>/`; there is no takedown/GC step, which is relevant if a security issue affects historical builds.
+Release assembly lives outside gulp, in `tools/release.mjs` (plain Node, no dependencies), which runs the commands it is given in order: `clone` replaces `./release/` with a fresh clone of the live `dwst.github.io` repo minus `.git` (local use only; CD clones over SSH itself and keeps `.git` to push), `overlay` copies each version directory from `./build/` into `./release/`, and `link` points the `release/index.html` / `release/service_worker.js` symlinks at the highest stable `2.x.y` directory found there. CD runs `yarn gulp buildWithoutLinks` then `node tools/release.mjs overlay link`. Multiple versions coexist in the release tree on purpose — the pipeline is additive only, with no path that removes or deprecates an old version directory. Every release ever published remains permanently reachable at `dwst.github.io/<version>/`; there is no takedown/GC step, which is relevant if a security issue affects historical builds.
 
 ## PWA / offline
 
