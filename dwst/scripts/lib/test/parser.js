@@ -12,19 +12,17 @@
 
 */
 
-import rewire from 'rewire';
-import { expect } from 'chai';
+import { describe, it, expect } from 'vitest';
 import errors from '../../types/errors/errors.js';
 const { InvalidTemplateExpression } = errors;
-import parser from '../parser.js';
-const parserRewire = rewire('../parser.js');
+import parser, { _quote } from '../parser.js';
 
 const { escapeForTemplateExpression, parseTemplateExpression } = parser;
 
 describe('parser module', () => {
   describe('quote helper function', () => {
     it('should quote a string', () => {
-      expect(parserRewire.__get__('quote')('foo')).to.equal('"foo"');
+      expect(_quote('foo')).to.equal('"foo"');
     });
   });
 

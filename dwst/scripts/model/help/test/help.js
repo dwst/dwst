@@ -11,11 +11,8 @@
 
 */
 
-import rewire from 'rewire';
-import { expect } from 'chai';
-
-const helpRewire = rewire('../help.js');
-const crumbSections = helpRewire.__get__('crumbSections');
+import { describe, it, expect } from 'vitest';
+import { _crumbSections as crumbSections } from '../help.js';
 
 describe('help module', () => {
   describe('crumbSections function', () => {

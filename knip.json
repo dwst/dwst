@@ -1,7 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["dwst/scripts/service_worker.js"],
-  "project": ["dwst/scripts/**/*.js", "test/**/*.js", "dwst/test/**/*.js"],
+  "project": ["dwst/scripts/**/*.js"],
   "rules": {
     "duplicates": "off"
   },

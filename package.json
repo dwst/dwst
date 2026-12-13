@@ -18,42 +18,32 @@
     "lint:html": "htmlhint --config .htmlhintrc dwst/dwst.html",
     "lint:js": "eslint .",
     "lint:knip": "knip",
-    "test": "mocha --require @babel/register test/test.js"
+    "test": "vitest run"
   },
   "engines": {
     "node": "*"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.6",
-    "@babel/preset-env": "^7.29.7",
-    "@babel/register": "^7.0.0",
     "@eslint/js": "^9.39.4",
     "@eslint/json": "^1.2.0",
     "autoprefixer": "^10.5.0",
-    "chai": "^4.2.0",
     "eslint": "^9.39.4",
     "eslint-plugin-chai-friendly": "^1.2.0",
     "eslint-plugin-import-x": "4.17.1",
     "globals": "^17.6.0",
     "htmlhint": "^1.9.2",
     "knip": "^6.14.1",
-    "mocha": "^10.8.2",
     "postcss": "^8.5.25",
     "postcss-color-hex-alpha": "^11.0.0",
     "postcss-discard-comments": "^8.0.0",
     "prettier": "^3.8.3",
-    "rewire": "^9.0.1",
     "stylelint": "^17.12.0",
     "stylelint-no-unsupported-browser-features": "^8.1.1",
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "resolutions": {
     "serialize-javascript": "^7.0.5"
-  },
-  "babel": {
-    "presets": [
-      "@babel/preset-env"
-    ]
   },
   "packageManager": "yarn@4.15.0+sha512.07ec708ac11e2eaa4ea2b04cfbb272812f7e74a753f1595eaef4486c663a98306a30cca3e6fc40f7a0b168dcfb3a2490b6a5e0501e20fb69cc36f563dd161c53"
 }

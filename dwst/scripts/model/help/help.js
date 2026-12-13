@@ -175,3 +175,7 @@ export default class Help {
     return [createBreadCrumbs(section), ''].concat(content);
   }
 }
+
+// Test-only exports: the underscore marks them private to this module.
+// eslint.config.mjs rejects importing them outside test directories.
+export { crumbSections as _crumbSections };

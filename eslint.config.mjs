@@ -7,6 +7,7 @@ import json from '@eslint/json';
 const sourceFiles = [
   '**/*.js',
   'vite.config.mjs',
+  'vitest.config.mjs',
   'postcss.config.mjs',
   'tools/**/*.mjs',
 ];
@@ -30,7 +31,6 @@ export default [
       sourceType: 'module',
       globals: {
         ...globals.browser,
-        ...globals.mocha,
         VERSION: 'readonly',
         chrome: 'readonly',
       },
@@ -136,13 +136,32 @@ export default [
   {
     files: [
       'vite.config.mjs',
+      'vitest.config.mjs',
       'postcss.config.mjs',
       'tools/**/*.mjs',
-      'test/**/*.js',
-      '**/test/**/*.js',
     ],
     languageOptions: {
       globals: globals.node,
+    },
+  },
+  {
+    // Modules export internals for their tests under an underscore alias
+    // (`export { helper as _helper }`); only tests may import those.
+    files: ['dwst/**/*.js'],
+    ignores: ['**/test/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**'],
+              importNamePattern: '^_',
+              message: 'Underscore exports are for tests only.',
+            },
+          ],
+        },
+      ],
     },
   },
   {

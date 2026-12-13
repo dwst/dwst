@@ -15,12 +15,13 @@ yarn build            # vite build → ./build/<version>/
 yarn build:release    # vite build + tools/release.mjs → clones dwst.github.io and merges into ./release/
 yarn lint             # runs lint:js, lint:css, lint:html, lint:knip, lint:format
 yarn lint:js          # eslint CLI (flat config, owns its own file globs)
-yarn test             # mocha via @babel/register, runs test/test.js
+yarn test             # vitest run: every dwst/**/test/*.js file
 yarn dev              # Vite dev server on the unbuilt dwst/ source, live reload; app at /
 ```
 
-Tests live next to source in `**/test/test.js` files and are aggregated up the tree:
-`test/test.js` → `dwst/test/test.js` → `dwst/scripts/test/test.js` → each module's `test/test.js`. To add tests for a new module, add a `test/test.js` to that module and require it from the parent aggregator. There is no single-test runner — `yarn test` runs the whole tree.
+Tests live next to source, in a `test/` directory beside the module they test (`lib/parser.js` → `lib/test/parser.js`). Vitest (`vitest.config.mjs`) runs every `dwst/**/test/*.js` file; there is nothing to register. Test files import `describe`, `it` and `expect` from `'vitest'` explicitly — no globals. Vitest's `expect` takes the chai-style chains the tests use (`to.deep.equal`, `to.be.an.instanceof`, …). Run one file with `yarn vitest run <path>`.
+
+To test a module's internal function, export it under an underscore alias at the end of the module (`export { createLines as _createLines };`) and import that in the test. ESLint (`no-restricted-imports` in `eslint.config.mjs`) rejects importing any `_`-prefixed name outside `test/` directories, so the alias stays test-only.
 
 `VERSION` is read at build time from `git describe --tags` (must match `v*`). Builds will fail in a shallow clone or a repo with no `v*` tag; CI uses `fetch-depth: 0` for this reason.
 

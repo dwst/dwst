@@ -13,7 +13,7 @@
 
 import Parsee from '../parsee.js';
 
-import { expect } from 'chai';
+import { describe, it, expect, beforeEach } from 'vitest';
 
 describe('Parsee', () => {
   let parsee;

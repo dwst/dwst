@@ -225,3 +225,7 @@ export default class Terminal {
     }
   }
 }
+
+// Test-only exports: the underscore marks them private to this module.
+// eslint.config.mjs rejects importing them outside test directories.
+export { createLines as _createLines };
