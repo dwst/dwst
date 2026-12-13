@@ -36,8 +36,7 @@ jobs:
       - name: Build and overlay the new version
         run: |
           yarn gulp buildWithoutLinks
-          yarn gulp addNewStuff
-          yarn gulp updateReleaseSymlinks
+          node tools/release.mjs overlay link
       - name: Dereference root symlinks into real files
         # GitHub Pages (legacy) does not serve symlinked files, so the live
         # index.html / service_worker.js must be real files pointing at the
