@@ -16,9 +16,8 @@
 // targets, and strip the KSS documentation comments from the build.
 
 import autoprefixer from 'autoprefixer';
-import colorHexAlpha from 'postcss-color-hex-alpha';
 import discardComments from 'postcss-discard-comments';
 
 export default {
-  plugins: [colorHexAlpha(), autoprefixer(), discardComments()],
+  plugins: [autoprefixer(), discardComments()],
 };

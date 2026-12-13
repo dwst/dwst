@@ -111,15 +111,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@csstools/utilities@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "@csstools/utilities@npm:3.0.0"
-  peerDependencies:
-    postcss: ^8.4
-  checksum: 10c0/65b6f6aa4ea899777bea710aab5f17028aa5e1aa41f7fe892c2e916b188da2b929c76be643d4a5d8d9ca5a7853df94f05c0247dd6b63540b360055d36db3104f
-  languageName: node
-  linkType: hard
-
 "@emnapi/core@npm:2.0.0-beta.3":
   version: 2.0.0-beta.3
   resolution: "@emnapi/core@npm:2.0.0-beta.3"
@@ -1493,7 +1484,6 @@ __metadata:
     htmlhint: "npm:^1.9.2"
     knip: "npm:^6.14.1"
     postcss: "npm:^8.5.25"
-    postcss-color-hex-alpha: "npm:^11.0.0"
     postcss-discard-comments: "npm:^8.0.0"
     prettier: "npm:^3.8.3"
     stylelint: "npm:^17.12.0"
@@ -3001,18 +2991,6 @@ __metadata:
   version: 4.0.7
   resolution: "picomatch@npm:4.0.7"
   checksum: 10c0/beb6ae02c43ae44e84883b90830196d9046b1726ead292adcf7f57945e0bb0d992d68563d87e03b484b6f3c9a5c6defda7523477f047d7f0e663f126cc01787f
-  languageName: node
-  linkType: hard
-
-"postcss-color-hex-alpha@npm:^11.0.0":
-  version: 11.0.1
-  resolution: "postcss-color-hex-alpha@npm:11.0.1"
-  dependencies:
-    "@csstools/utilities": "npm:^3.0.0"
-    postcss-value-parser: "npm:^4.2.0"
-  peerDependencies:
-    postcss: ^8.4
-  checksum: 10c0/a6efaaa31caa7d61402ee4d900e369fed1ba4a9014f7252621163dcd4ccb246409da036b102a825ea1d2e964014721f9d8196dcb5d6e09b4da296ca442999608
   languageName: node
   linkType: hard
 
