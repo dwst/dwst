@@ -129,7 +129,7 @@ describe('style guide', () => {
     const page = renderStyleguide({
       sections: parseSections([groupCss, directionCss]),
       overview: 'Overview.',
-      stylesheetHref: '/2.6.6/styles/dwst.css',
+      assetBase: '/2.6.6/',
       policy: contentSecurityPolicy,
     });
     it('should declare the given content security policy', () => {
@@ -140,9 +140,12 @@ describe('style guide', () => {
     it('should not contain scripts', () => {
       expect(page).not.to.include('<script');
     });
-    it('should link the given stylesheet', () => {
+    it('should link the stylesheet and icon under the asset base', () => {
       expect(page).to.include(
         '<link rel="stylesheet" href="/2.6.6/styles/dwst.css" />',
+      );
+      expect(page).to.include(
+        '<link rel="icon" type="image/x-icon" href="/2.6.6/styleguide/favicon.ico" />',
       );
     });
     it('should render one example per modifier', () => {
@@ -169,11 +172,7 @@ describe('style guide', () => {
   describe('buildStyleguide function', () => {
     it('should render every section of the real style sources', () => {
       const stylesDir = path.resolve(import.meta.dirname, '../../dwst/styles');
-      const page = buildStyleguide(
-        stylesDir,
-        '/styles/dwst.css',
-        contentSecurityPolicy,
-      );
+      const page = buildStyleguide(stylesDir, '/', contentSecurityPolicy);
       expect(page.match(/<section /gu)).to.have.length(23);
       expect(page.indexOf('id="section-2.9"')).to.be.below(
         page.indexOf('id="section-2.10"'),

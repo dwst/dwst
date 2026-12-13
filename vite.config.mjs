@@ -127,16 +127,15 @@ function dwstLayout() {
           fs.readFileSync(path.join(sourceBase, fileName)),
         );
       }
-      // An absolute stylesheet path, because the site root also serves
-      // this page at /styleguide/, through a symlink.
+      emitSourceFile(
+        this,
+        'styleguide/favicon.ico',
+        fs.readFileSync(path.join(stylesBase, 'favicon.ico')),
+      );
       emitSourceFile(
         this,
         'styleguide/index.html',
-        buildStyleguide(
-          stylesBase,
-          `/${VERSION}/styles/dwst.css`,
-          contentSecurityPolicy,
-        ),
+        buildStyleguide(stylesBase, `/${VERSION}/`, contentSecurityPolicy),
       );
     },
     async closeBundle() {
@@ -182,6 +181,11 @@ function dwstDevStyleguide() {
           res.end();
           return;
         }
+        if (req.url === '/styleguide/favicon.ico') {
+          res.setHeader('Content-Type', 'image/x-icon');
+          res.end(fs.readFileSync(path.join(stylesBase, 'favicon.ico')));
+          return;
+        }
         if (
           req.url !== '/styleguide/' &&
           req.url !== '/styleguide/index.html'
@@ -189,11 +193,7 @@ function dwstDevStyleguide() {
           next();
           return;
         }
-        const html = buildStyleguide(
-          stylesBase,
-          '/styles/dwst.css',
-          devContentSecurityPolicy,
-        );
+        const html = buildStyleguide(stylesBase, '/', devContentSecurityPolicy);
         server
           .transformIndexHtml(req.url, html)
           .then((transformed) => {
