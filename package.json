@@ -30,7 +30,7 @@
     "@eslint/js": "^9.39.4",
     "@eslint/json": "^1.2.0",
     "autoprefixer": "^10.5.0",
-    "chai": "^4.2.0",
+    "chai": "^6.0.0",
     "eslint": "^9.39.4",
     "eslint-plugin-chai-friendly": "^1.2.0",
     "eslint-plugin-import-x": "4.17.1",
