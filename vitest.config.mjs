@@ -18,6 +18,6 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    include: ['dwst/**/test/*.js'],
+    include: ['dwst/**/test/*.js', 'tools/**/test/*.mjs'],
   },
 });

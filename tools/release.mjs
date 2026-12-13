@@ -18,8 +18,10 @@
 //   clone    replace ./release/ with a fresh clone of dwst.github.io,
 //            without its .git directory (local use; CD clones over SSH)
 //   overlay  copy each version directory from ./build/ into ./release/
-//   link     point release/index.html and release/service_worker.js
-//            at the highest stable 2.x.y version directory
+//   link     point release/index.html, release/service_worker.js and
+//            release/styleguide/index.html at the highest stable 2.x.y
+//            version directory (the style guide only if that version has
+//            one; releases before it keep the existing page)
 //
 // Commands run in the order given, e.g. `clone overlay link`.
 
@@ -33,10 +35,16 @@ const releaseBase = path.join(projectRoot, 'release');
 const releaseRepo = 'https://github.com/dwst/dwst.github.io.git';
 
 const rootLinks = [
-  { link: 'index.html', target: 'dwst.html' },
+  { link: 'index.html', target: 'dwst.html', optional: false },
   {
     link: 'service_worker.js',
     target: path.join('scripts', 'service_worker.js'),
+    optional: false,
+  },
+  {
+    link: path.join('styleguide', 'index.html'),
+    target: path.join('styleguide', 'index.html'),
+    optional: true,
   },
 ];
 
@@ -66,10 +74,17 @@ function clone() {
   remove(path.join(releaseBase, '.git'));
 }
 
+// Version directories are named after `git describe --tags`: 2.6.6 for a
+// release, 2.6.6-58-gbbe5df2 for a pre-release. Anything else in build/,
+// such as the root styleguide/ link, is not overlaid.
+const versionDirPattern = /^\d+\.\d+\.\d+(?:-[\w.-]+)?$/u;
+
 function overlay() {
   const versionDirs = fs
     .readdirSync(buildBase, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory());
+    .filter(
+      (entry) => entry.isDirectory() && versionDirPattern.test(entry.name),
+    );
   if (versionDirs.length === 0) {
     throw new Error(`No version directories in ${buildBase}`);
   }
@@ -131,10 +146,17 @@ function latestRelease() {
 
 function link() {
   const latest = latestRelease();
-  for (const rootLink of rootLinks) {
+  const available = rootLinks.filter(
+    (rootLink) =>
+      rootLink.optional === false ||
+      fs.existsSync(path.join(releaseBase, latest, rootLink.target)),
+  );
+  for (const rootLink of available) {
     const linkPath = path.join(releaseBase, rootLink.link);
+    const target = path.join(releaseBase, latest, rootLink.target);
+    fs.mkdirSync(path.dirname(linkPath), { recursive: true });
     fs.rmSync(linkPath, { force: true });
-    fs.symlinkSync(path.join(latest, rootLink.target), linkPath);
+    fs.symlinkSync(path.relative(path.dirname(linkPath), target), linkPath);
   }
 }
 

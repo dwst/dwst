@@ -39,11 +39,11 @@ jobs:
           node tools/release.mjs overlay link
       - name: Dereference root symlinks into real files
         # GitHub Pages (legacy) does not serve symlinked files, so the live
-        # index.html / service_worker.js must be real files pointing at the
-        # latest stable version, not symlinks.
+        # index.html / service_worker.js / styleguide/index.html must be real
+        # files copied from the latest stable version, not symlinks.
         run: |
           cd release
-          for f in index.html service_worker.js; do
+          for f in index.html service_worker.js styleguide/index.html; do
             if [ -L "$f" ]; then
               cp --remove-destination "$(readlink -f "$f")" "$f"
             fi

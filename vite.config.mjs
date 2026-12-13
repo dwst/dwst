@@ -20,6 +20,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { build, defineConfig } from 'vite';
+import { buildStyleguide } from './tools/styleguide.mjs';
 
 const VERSION = (() => {
   const stdout = execFileSync('git', ['describe', '--tags'], {
@@ -36,6 +37,7 @@ const VERSION = (() => {
 const sourceBase = path.resolve(import.meta.dirname, 'dwst');
 const buildBase = path.resolve(import.meta.dirname, 'build');
 const versionBase = path.join(buildBase, VERSION);
+const stylesBase = path.join(sourceBase, 'styles');
 const define = { VERSION: JSON.stringify(VERSION) };
 
 const rootLinks = [
@@ -43,6 +45,10 @@ const rootLinks = [
   {
     link: 'service_worker.js',
     target: path.join('scripts', 'service_worker.js'),
+  },
+  {
+    link: path.join('styleguide', 'index.html'),
+    target: path.join('styleguide', 'index.html'),
   },
 ];
 
@@ -117,13 +123,22 @@ function dwstLayout() {
           fs.readFileSync(path.join(sourceBase, fileName)),
         );
       }
+      // An absolute stylesheet path, because the site root serves a copy
+      // of this page at /styleguide/ as well.
+      emitSourceFile(
+        this,
+        'styleguide/index.html',
+        buildStyleguide(stylesBase, `/${VERSION}/styles/dwst.css`),
+      );
     },
     async closeBundle() {
       await buildServiceWorker();
       for (const rootLink of rootLinks) {
         const linkPath = path.join(buildBase, rootLink.link);
+        const target = path.join(versionBase, rootLink.target);
+        fs.mkdirSync(path.dirname(linkPath), { recursive: true });
         fs.rmSync(linkPath, { force: true });
-        fs.symlinkSync(path.join(VERSION, rootLink.target), linkPath);
+        fs.symlinkSync(path.relative(path.dirname(linkPath), target), linkPath);
       }
     },
   };
@@ -146,10 +161,51 @@ function dwstDevIndex() {
   };
 }
 
+// The dev server renders the style guide from the current sources at
+// /styleguide/ and reloads it whenever a stylesheet or overview.md changes.
+function dwstDevStyleguide() {
+  return {
+    name: 'dwst-dev-styleguide',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url === '/styleguide') {
+          res.writeHead(301, { Location: '/styleguide/' });
+          res.end();
+          return;
+        }
+        if (
+          req.url !== '/styleguide/' &&
+          req.url !== '/styleguide/index.html'
+        ) {
+          next();
+          return;
+        }
+        const html = buildStyleguide(stylesBase, '/styles/dwst.css');
+        server
+          .transformIndexHtml(req.url, html)
+          .then((transformed) => {
+            res.setHeader('Content-Type', 'text/html');
+            res.end(transformed);
+          })
+          .catch(next);
+      });
+      const reload = (file) => {
+        if (path.dirname(file) === stylesBase) {
+          server.ws.send({ type: 'full-reload' });
+        }
+      };
+      server.watcher.on('change', reload);
+      server.watcher.on('add', reload);
+      server.watcher.on('unlink', reload);
+    },
+  };
+}
+
 export default defineConfig({
   root: sourceBase,
   base: './',
-  plugins: [dwstLayout(), dwstDevIndex()],
+  plugins: [dwstLayout(), dwstDevIndex(), dwstDevStyleguide()],
   build: {
     outDir: versionBase,
     emptyOutDir: false,
