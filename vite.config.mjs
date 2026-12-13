@@ -20,7 +20,11 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { build, defineConfig } from 'vite';
-import { buildStyleguide } from './tools/styleguide.mjs';
+import {
+  buildStyleguide,
+  contentSecurityPolicy,
+  devContentSecurityPolicy,
+} from './tools/styleguide.mjs';
 
 const VERSION = (() => {
   const stdout = execFileSync('git', ['describe', '--tags'], {
@@ -128,7 +132,11 @@ function dwstLayout() {
       emitSourceFile(
         this,
         'styleguide/index.html',
-        buildStyleguide(stylesBase, `/${VERSION}/styles/dwst.css`),
+        buildStyleguide(
+          stylesBase,
+          `/${VERSION}/styles/dwst.css`,
+          contentSecurityPolicy,
+        ),
       );
     },
     async closeBundle() {
@@ -181,7 +189,11 @@ function dwstDevStyleguide() {
           next();
           return;
         }
-        const html = buildStyleguide(stylesBase, '/styles/dwst.css');
+        const html = buildStyleguide(
+          stylesBase,
+          '/styles/dwst.css',
+          devContentSecurityPolicy,
+        );
         server
           .transformIndexHtml(req.url, html)
           .then((transformed) => {

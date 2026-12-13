@@ -15,6 +15,7 @@ import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
   buildStyleguide,
+  contentSecurityPolicy,
   parseSections,
   renderOverview,
   renderStyleguide,
@@ -129,6 +130,15 @@ describe('style guide', () => {
       sections: parseSections([groupCss, directionCss]),
       overview: 'Overview.',
       stylesheetHref: '/2.6.6/styles/dwst.css',
+      policy: contentSecurityPolicy,
+    });
+    it('should declare the given content security policy', () => {
+      expect(page).to.include(
+        `<meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy.replaceAll("'", '&#39;')}" />`,
+      );
+    });
+    it('should not contain scripts', () => {
+      expect(page).not.to.include('<script');
     });
     it('should link the given stylesheet', () => {
       expect(page).to.include(
@@ -159,7 +169,11 @@ describe('style guide', () => {
   describe('buildStyleguide function', () => {
     it('should render every section of the real style sources', () => {
       const stylesDir = path.resolve(import.meta.dirname, '../../dwst/styles');
-      const page = buildStyleguide(stylesDir, '/styles/dwst.css');
+      const page = buildStyleguide(
+        stylesDir,
+        '/styles/dwst.css',
+        contentSecurityPolicy,
+      );
       expect(page.match(/<section /gu)).to.have.length(23);
       expect(page.indexOf('id="section-2.9"')).to.be.below(
         page.indexOf('id="section-2.10"'),

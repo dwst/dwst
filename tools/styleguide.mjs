@@ -216,12 +216,27 @@ const pageCss = `
 
 // Renders the whole style guide page. `stylesheetHref` points at the
 // built (or, in development, the source) dwst.css.
-export function renderStyleguide({ sections, overview, stylesheetHref }) {
+// The page has no scripts and fetches nothing but its own stylesheet and
+// the sprites it references, so its policy is stricter than the app's.
+// 'unsafe-inline' styles cover the page's <style> block and the style
+// attributes in example markup. The dev server's page additionally runs
+// Vite's client script, which connects back to the server for reloads.
+export const contentSecurityPolicy =
+  "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'";
+export const devContentSecurityPolicy = `${contentSecurityPolicy}; script-src 'self'; connect-src 'self'`;
+
+export function renderStyleguide({
+  sections,
+  overview,
+  stylesheetHref,
+  policy,
+}) {
   return `<!doctype html>
 <html lang="en" class="sg-root">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="${escapeHtml(policy)}" />
 <title>DWST Style Guide</title>
 <link rel="stylesheet" href="${escapeHtml(stylesheetHref)}" />
 <style>
@@ -243,7 +258,7 @@ ${sections.map(renderSection).join('\n')}
 }
 
 // Reads dwst/styles/ and renders the style guide from it.
-export function buildStyleguide(stylesDir, stylesheetHref) {
+export function buildStyleguide(stylesDir, stylesheetHref, policy) {
   const cssSources = fs
     .readdirSync(stylesDir)
     .filter((name) => name.endsWith('.css'))
@@ -254,5 +269,6 @@ export function buildStyleguide(stylesDir, stylesheetHref) {
     sections: parseSections(cssSources),
     overview,
     stylesheetHref,
+    policy,
   });
 }
