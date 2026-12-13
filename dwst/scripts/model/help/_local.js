@@ -16,9 +16,9 @@ import m from '../../types/m/m.js';
 const commands = [
   'git clone https://github.com/dwst/dwst.git',
   'cd dwst',
-  'npm install -g yarn',
+  'corepack enable',
   'yarn',
-  'gulp dev',
+  'yarn dev',
 ];
 
 const commandSegments = commands.map(m.code);

@@ -4,14 +4,27 @@ import { flatConfigs as importX } from 'eslint-plugin-import-x';
 import chaiFriendly from 'eslint-plugin-chai-friendly';
 import json from '@eslint/json';
 
+const sourceFiles = [
+  '**/*.js',
+  'vite.config.mjs',
+  'postcss.config.mjs',
+  'tools/**/*.mjs',
+];
+
 export default [
   {
     ignores: ['build/**', 'release/**', '.yarn/**'],
   },
-  { files: ['**/*.js', 'tools/**/*.mjs'], ...js.configs.recommended },
-  { files: ['**/*.js', 'tools/**/*.mjs'], ...importX.errors },
   {
-    files: ['**/*.js', 'tools/**/*.mjs'],
+    files: sourceFiles,
+    ...js.configs.recommended,
+  },
+  {
+    files: sourceFiles,
+    ...importX.errors,
+  },
+  {
+    files: sourceFiles,
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
@@ -122,7 +135,8 @@ export default [
   },
   {
     files: [
-      'gulpfile.babel.js',
+      'vite.config.mjs',
+      'postcss.config.mjs',
       'tools/**/*.mjs',
       'test/**/*.js',
       '**/test/**/*.js',

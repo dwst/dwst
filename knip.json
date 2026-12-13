@@ -1,12 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": [
-    "dwst/scripts/dwst.js",
-    "dwst/scripts/service_worker.js",
-    "gulpfile.babel.js"
-  ],
+  "entry": ["dwst/scripts/service_worker.js"],
   "project": ["dwst/scripts/**/*.js", "test/**/*.js", "dwst/test/**/*.js"],
-  "ignoreDependencies": ["babel-loader"],
   "rules": {
     "duplicates": "off"
   },
