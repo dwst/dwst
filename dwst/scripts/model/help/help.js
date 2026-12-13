@@ -26,6 +26,7 @@ import filesPage from './_files.js';
 import mainPage from './_main.js';
 import privacyPage from './_privacy.js';
 import simulatorPage from './_simulator.js';
+import styleguidePage from './_styleguide.js';
 import unprotectedPage from './_unprotected.js';
 
 const topicMap = {
@@ -33,6 +34,7 @@ const topicMap = {
   '#chrome': '#unprotected',
   '#local': '#development',
   '#simulator': '#development',
+  '#styleguide': '#development',
 };
 
 function* crumbSections(section) {
@@ -84,6 +86,9 @@ export default class Help {
     }
     if (section === '#simulator') {
       return simulatorPage();
+    }
+    if (section === '#styleguide') {
+      return styleguidePage();
     }
     if (section === '#unprotected') {
       return unprotectedPage();

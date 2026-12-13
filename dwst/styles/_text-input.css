@@ -18,7 +18,7 @@ Basic text input. The text inputs adapt their size based on the containing eleme
 
 markup:
 <div class="dwst-base" style="position: relative; height: 30px;">
-  <input class="dwst-text-input" type="text" value="example user input">
+  <input class="dwst-text-input" id="sg-text-input" type="text" value="example user input">
 </div>
 
 Styleguide 2.6
