@@ -324,6 +324,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@isaacs/nonrecursive-glob-match@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.0"
+  checksum: 10c0/89f8535f3d8147649360de992f58fba2b0e97b687e18cdc16c5b34a6c52afff4f474d05c5a0b6411708614f368cf19c41b037d3a1c6c6821e02aee967d888e98
+  languageName: node
+  linkType: hard
+
 "@jridgewell/resolve-uri@npm:^3.1.0":
   version: 3.1.2
   resolution: "@jridgewell/resolve-uri@npm:3.1.2"
@@ -879,13 +886,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/types@npm:^8.56.0":
-  version: 8.72.1
-  resolution: "@typescript-eslint/types@npm:8.72.1"
-  checksum: 10c0/759f36d27a5b6c4dcdcd035ddec6e39d261cfcab864e641c4a6252d4be6358e53055ad737f1797e6ebb2b64b8cda380a0492acb96d7115e7ed86e6b27ceeddc3
-  languageName: node
-  linkType: hard
-
 "@unrs/resolver-binding-android-arm-eabi@npm:1.13.0":
   version: 1.13.0
   resolution: "@unrs/resolver-binding-android-arm-eabi@npm:1.13.0"
@@ -1231,6 +1231,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"brace-expansion@npm:^5.0.12":
+  version: 5.1.4
+  resolution: "brace-expansion@npm:5.1.4"
+  dependencies:
+    balanced-match: "npm:^4.0.2"
+  checksum: 10c0/6ee4d862ff25029b3d8955a1add3644a25e70832167e4ec92cbcdf2990491fa37ed5f352cdaaaee8ff26437552196d54a211e43125aa6197aa6ab4b185b3c2f7
+  languageName: node
+  linkType: hard
+
 "brace-expansion@npm:^5.0.8":
   version: 5.0.12
   resolution: "brace-expansion@npm:5.0.12"
@@ -1312,6 +1321,13 @@ __metadata:
   version: 3.0.0
   resolution: "chownr@npm:3.0.0"
   checksum: 10c0/43925b87700f7e3893296c8e9c56cc58f926411cce3a6e5898136daaf08f08b9a8eb76d37d3267e707d0dcc17aed2e2ebdf5848c0c3ce95cf910a919935c1b10
+  languageName: node
+  linkType: hard
+
+"cjs-module-lexer@npm:^2.2.1":
+  version: 2.3.0
+  resolution: "cjs-module-lexer@npm:2.3.0"
+  checksum: 10c0/9a6b9ca6f3c4734e108afa7a9cdf9ebf180329e1f94729a8a054102b2d66f5bbd62beb6a7b25ed8b0feca561c96542f34583fe5f0a72691751ff3ab718f5690f
   languageName: node
   linkType: hard
 
@@ -1497,7 +1513,7 @@ __metadata:
     autoprefixer: "npm:^10.5.0"
     eslint: "npm:^9.39.4"
     eslint-plugin-chai-friendly: "npm:^1.2.0"
-    eslint-plugin-import-x: "npm:4.17.1"
+    eslint-plugin-import-x: "npm:4.20.1"
     globals: "npm:^17.6.0"
     htmlhint: "npm:^1.9.2"
     knip: "npm:^6.14.1"
@@ -1558,6 +1574,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"es-module-lexer@npm:^3.0.3":
+  version: 3.0.5
+  resolution: "es-module-lexer@npm:3.0.5"
+  checksum: 10c0/846a0fbe10fc0bf510995dbfa5bc48d78f9cb15ee3249a03d4c7f4f35e61924bef8602e82f08735e1d172e26df6bc4acc1d7ea2e96666eb654a55436b9b618e3
+  languageName: node
+  linkType: hard
+
 "escalade@npm:^3.1.1, escalade@npm:^3.2.0":
   version: 3.2.0
   resolution: "escalade@npm:3.2.0"
@@ -1572,18 +1595,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-import-context@npm:^0.1.9":
-  version: 0.1.9
-  resolution: "eslint-import-context@npm:0.1.9"
+"eslint-import-context@npm:^0.1.9 || ^0.2.2":
+  version: 0.2.2
+  resolution: "eslint-import-context@npm:0.2.2"
   dependencies:
-    get-tsconfig: "npm:^4.10.1"
+    get-tsconfig: "npm:^4.14.3"
     stable-hash-x: "npm:^0.2.0"
   peerDependencies:
+    "@typescript-eslint/utils": ">=8.0.0"
     unrs-resolver: ^1.0.0
   peerDependenciesMeta:
+    "@typescript-eslint/utils":
+      optional: true
     unrs-resolver:
       optional: true
-  checksum: 10c0/07851103443b70af681c5988e2702e681ff9b956e055e11d4bd9b2322847fa0d9e8da50c18fc7cb1165106b043f34fbd0384d7011c239465c4645c52132e56f3
+  checksum: 10c0/1fdab88a7123fa6dfbc5f82116344e4b4de2ba70f079b9c4147047bba64f74c58d0d38dfa7c889f7b0ee4810597dffbb238d45e9f522c3afacd8a582ec88315f
   languageName: node
   linkType: hard
 
@@ -1596,29 +1622,33 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-import-x@npm:4.17.1":
-  version: 4.17.1
-  resolution: "eslint-plugin-import-x@npm:4.17.1"
+"eslint-plugin-import-x@npm:4.20.1":
+  version: 4.20.1
+  resolution: "eslint-plugin-import-x@npm:4.20.1"
   dependencies:
-    "@typescript-eslint/types": "npm:^8.56.0"
+    cjs-module-lexer: "npm:^2.2.1"
     comment-parser: "npm:^1.4.1"
     debug: "npm:^4.4.1"
-    eslint-import-context: "npm:^0.1.9"
+    es-module-lexer: "npm:^3.0.3"
+    eslint-import-context: "npm:^0.1.9 || ^0.2.2"
     is-glob: "npm:^4.0.3"
-    minimatch: "npm:^9.0.3 || ^10.1.2"
+    minimatch: "npm:^9.0.9 || ^10.2.6 || ^11.0.12"
     semver: "npm:^7.7.2"
     stable-hash-x: "npm:^0.2.0"
-    unrs-resolver: "npm:^1.9.2"
+    unrs-resolver: "npm:^1.13.0"
   peerDependencies:
+    "@typescript-eslint/parser": "*"
     "@typescript-eslint/utils": ^8.56.0
     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
     eslint-import-resolver-node: "*"
   peerDependenciesMeta:
+    "@typescript-eslint/parser":
+      optional: true
     "@typescript-eslint/utils":
       optional: true
     eslint-import-resolver-node:
       optional: true
-  checksum: 10c0/4ea2ace22c3d805f2253063912211c438055f112ca9a2124df262311744975fc96443e4526fd80eef0acec7845a48fb6d1da444a4c4b0ff9786927fe2755f2a7
+  checksum: 10c0/639784436acd3cddaae57472c68dda6bef403921b22521770cbb813d218acae58e655696f78a1a6ccfef1aa9a832c68f2e7ea0ed52f29ee5c995086077cae663
   languageName: node
   linkType: hard
 
@@ -1967,12 +1997,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"get-tsconfig@npm:4.14.3, get-tsconfig@npm:^4.10.1":
+"get-tsconfig@npm:4.14.3":
   version: 4.14.3
   resolution: "get-tsconfig@npm:4.14.3"
   dependencies:
     resolve-pkg-maps: "npm:^1.0.0"
   checksum: 10c0/22119bb5b7e37b922a973bfb50deac89ca845cef50a24cd27b6c628f314e91a2bccceb186e0b5183e231ad6480d7173738912975332caf60678af39b7236eeac
+  languageName: node
+  linkType: hard
+
+"get-tsconfig@npm:^4.14.3":
+  version: 4.14.7
+  resolution: "get-tsconfig@npm:4.14.7"
+  dependencies:
+    resolve-pkg-maps: "npm:^1.0.0"
+  checksum: 10c0/5213830b9ba3b34558144198fd4fc6e96381032ff44091fd3e817ba6ee6b3124f6752bd5b2bd155f715385238e473ee3efbbbf95e764dcd176ad50a81830c380
   languageName: node
   linkType: hard
 
@@ -2577,7 +2616,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^10.2.2, minimatch@npm:^9.0.3 || ^10.1.2":
+"minimatch@npm:^10.2.2":
   version: 10.2.6
   resolution: "minimatch@npm:10.2.6"
   dependencies:
@@ -2592,6 +2631,16 @@ __metadata:
   dependencies:
     brace-expansion: "npm:^1.1.7"
   checksum: 10c0/2ecbdc0d33f07bddb0315a8b5afbcb761307a8778b48f0b312418ccbced99f104a2d17d8aca7573433c70e8ccd1c56823a441897a45e384ea76ef401a26ace70
+  languageName: node
+  linkType: hard
+
+"minimatch@npm:^9.0.9 || ^10.2.6 || ^11.0.12":
+  version: 11.0.13
+  resolution: "minimatch@npm:11.0.13"
+  dependencies:
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
+    brace-expansion: "npm:^5.0.12"
+  checksum: 10c0/4f6e8c5f2a0832c24827452e30006566542ee799146badf286fb15981ba2569d215c42cf975514730b93328a13a172c24d1a6362af3ae09244899efc6edfe308
   languageName: node
   linkType: hard
 
@@ -3585,7 +3634,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unrs-resolver@npm:^1.9.2":
+"unrs-resolver@npm:^1.13.0":
   version: 1.13.0
   resolution: "unrs-resolver@npm:1.13.0"
   dependencies:
