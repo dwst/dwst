@@ -127,8 +127,8 @@ function dwstLayout() {
           fs.readFileSync(path.join(sourceBase, fileName)),
         );
       }
-      // An absolute stylesheet path, because the site root serves a copy
-      // of this page at /styleguide/ as well.
+      // An absolute stylesheet path, because the site root also serves
+      // this page at /styleguide/, through a symlink.
       emitSourceFile(
         this,
         'styleguide/index.html',
