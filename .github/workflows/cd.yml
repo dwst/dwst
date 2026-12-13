@@ -35,7 +35,7 @@ jobs:
         run: git clone git@github.com:dwst/dwst.github.io.git release
       - name: Build and overlay the new version
         run: |
-          yarn gulp buildWithoutLinks
+          yarn build
           node tools/release.mjs overlay link
       - name: Dereference root symlinks into real files
         # GitHub Pages (legacy) does not serve symlinked files, so the live

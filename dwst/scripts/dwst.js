@@ -41,7 +41,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 window.addEventListener('load', () => {
   dwst.ui.onLoad();
-  if ('serviceWorker' in navigator) {
+  // The service worker caches /<version>/ paths, so only a versioned
+  // build has one to register.
+  if ('serviceWorker' in navigator && dwst.model.config.isBuild) {
     navigator.serviceWorker.register('/service_worker.js');
   }
 });

@@ -8,8 +8,9 @@
     "last 1 edge versions"
   ],
   "scripts": {
-    "build": "yarn gulp build",
-    "build:release": "yarn gulp buildWithoutLinks && node tools/release.mjs clone overlay link",
+    "build": "vite build",
+    "dev": "vite",
+    "build:release": "vite build && node tools/release.mjs clone overlay link",
     "format": "prettier --write \"**/*.{js,mjs,css,json}\"",
     "lint": "yarn lint:js && yarn lint:css && yarn lint:html && yarn lint:knip && yarn lint:format",
     "lint:css": "stylelint \"dwst/styles/*.css\"",
@@ -29,29 +30,22 @@
     "@eslint/js": "^9.39.4",
     "@eslint/json": "^1.2.0",
     "autoprefixer": "^10.5.0",
-    "babel-loader": "^10.1.1",
-    "browser-sync": "^3.0.4",
     "chai": "^4.2.0",
     "eslint": "^9.39.4",
     "eslint-plugin-chai-friendly": "^1.2.0",
     "eslint-plugin-import-x": "4.17.1",
     "globals": "^17.6.0",
-    "gulp": "^5.0.1",
-    "gulp-postcss": "^10.0.0",
-    "gulp-rename": "^1.2.2",
-    "gulp-replace": "^1.0.0",
     "htmlhint": "^1.9.2",
     "knip": "^6.14.1",
     "mocha": "^10.8.2",
     "postcss": "^8.5.25",
     "postcss-color-hex-alpha": "^11.0.0",
     "postcss-discard-comments": "^8.0.0",
-    "postcss-import": "^16.1.1",
     "prettier": "^3.8.3",
     "rewire": "^9.0.1",
     "stylelint": "^17.12.0",
     "stylelint-no-unsupported-browser-features": "^8.1.1",
-    "webpack": "^5.107.2"
+    "vite": "^8.4.2"
   },
   "resolutions": {
     "serialize-javascript": "^7.0.5"
