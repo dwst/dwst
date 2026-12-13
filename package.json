@@ -36,7 +36,7 @@
     "postcss": "^8.5.25",
     "postcss-discard-comments": "^8.0.0",
     "prettier": "^3.8.3",
-    "stylelint": "^17.12.0",
+    "stylelint": "^18.0.0",
     "stylelint-no-unsupported-browser-features": "^8.1.1",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
