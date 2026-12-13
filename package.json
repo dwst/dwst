@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
-    "@eslint/json": "^1.2.0",
+    "@eslint/json": "^2.0.0",
     "autoprefixer": "^10.5.0",
     "eslint": "^9.39.4",
     "eslint-plugin-chai-friendly": "^1.2.0",
