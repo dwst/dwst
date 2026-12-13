@@ -296,3 +296,7 @@ export default {
   escapeForTemplateExpression,
   isValidVariableName,
 };
+
+// Test-only exports: the underscore marks them private to this module.
+// eslint.config.mjs rejects importing them outside test directories.
+export { quote as _quote };

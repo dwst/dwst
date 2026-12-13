@@ -11,7 +11,7 @@
 
 */
 
-import { expect } from 'chai';
+import { describe, it, expect, beforeEach } from 'vitest';
 
 import errors from '../../types/errors/errors.js';
 const { InvalidTemplateExpression } = errors;

@@ -11,11 +11,8 @@
 
 */
 
-import rewire from 'rewire';
-import { expect } from 'chai';
-
-const terminalRewire = rewire('../terminal.js');
-const createLines = terminalRewire.__get__('createLines');
+import { describe, it, expect } from 'vitest';
+import { _createLines as createLines } from '../terminal.js';
 
 describe('terminal module', () => {
   describe('createLines function', () => {

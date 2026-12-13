@@ -11,12 +11,8 @@
 
 */
 
-import rewire from 'rewire';
-import { expect } from 'chai';
-
-const gfxRewire = rewire('../gfx.js');
-const colorMasks = gfxRewire.__get__('colorMasks');
-const izip = gfxRewire.__get__('izip');
+import { describe, it, expect } from 'vitest';
+import { _colorMasks as colorMasks, _izip as izip } from '../gfx.js';
 
 describe('gfx module', () => {
   describe('colorMasks function', () => {

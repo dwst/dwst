@@ -11,7 +11,7 @@
 
 */
 
-import { expect } from 'chai';
+import { describe, it, expect } from 'vitest';
 
 import m from '../m.js';
 

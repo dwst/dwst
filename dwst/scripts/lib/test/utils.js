@@ -13,7 +13,7 @@
 */
 
 import utils from '../utils.js';
-import { expect } from 'chai';
+import { describe, it, expect } from 'vitest';
 
 describe('utils module', () => {
   describe('parseNum function', () => {

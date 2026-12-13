@@ -92,3 +92,7 @@ export default function renderGfx(lines, colors) {
 
   return gfxContainer;
 }
+
+// Test-only exports: the underscore marks them private to this module.
+// eslint.config.mjs rejects importing them outside test directories.
+export { colorMasks as _colorMasks, izip as _izip };
