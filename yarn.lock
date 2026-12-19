@@ -1780,12 +1780,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"globster@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "globster@npm:1.0.1"
+"globster@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "globster@npm:1.0.2"
   dependencies:
     picomatch: "npm:^4.0.7"
-  checksum: 10c0/b8b0b5ce755e3e54fa44fa11ed363b8085216d386cc27487bdb11d0601fd8c7209e089482cee20ec8dcb32ed98f08f8836b725a82728abfa84d727b429c2a64c
+  checksum: 10c0/8eee32aae0caa4a7abeb9dc99d6a1b36ef92098702be021e1675ac474b916ea665ea7265dd75be3ea0274b401611396e4c749cfcad55ad21462d8a9be542daa6
   languageName: node
   linkType: hard
 
@@ -1980,24 +1980,24 @@ __metadata:
   linkType: hard
 
 "knip@npm:^6.14.1":
-  version: 6.56.0
-  resolution: "knip@npm:6.56.0"
+  version: 6.57.0
+  resolution: "knip@npm:6.57.0"
   dependencies:
     formatly: "npm:^0.12.3"
     get-tsconfig: "npm:4.14.7"
-    globster: "npm:^1.0.1"
+    globster: "npm:^1.0.2"
     jiti: "npm:^2.7.0"
     oxc-parser: "npm:^0.162.0"
     oxc-resolver: "npm:11.25.0"
     picomatch: "npm:^4.0.7"
     smol-toml: "npm:^1.9.1"
-    strip-json-comments: "npm:5.1.0"
+    strip-json-comments: "npm:5.0.3"
     unbash: "npm:^6.0.6"
     yaml: "npm:^2.9.1"
   bin:
     knip: bin/knip.js
     knip-bun: bin/knip-bun.js
-  checksum: 10c0/5728cbd120680681f08cfb68b5149e4dc9eab3d8103ff3f6e0c50355b3f77c089ab96f1ac7727f6da5a41aa39f4643e7c1ed3eb5af9a7ce5f90d8883f5c8653d
+  checksum: 10c0/75f0f84351ef70ed08417cf2db56f6c39769657cbd41560deb66892e8870ed89a5c80956afcd42442c4dcc1923aeda6d1c97d9e989a2e172e8884ed69be22545
   languageName: node
   linkType: hard
 
@@ -2848,10 +2848,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"strip-json-comments@npm:5.1.0":
-  version: 5.1.0
-  resolution: "strip-json-comments@npm:5.1.0"
-  checksum: 10c0/71d4d692bc5fd3a717787cfeae7cd0468c0607c2dd22c0e7ffbafad1bc71aa14c8f817cdcf6d0e217b670d386ce8f1451391fc4e880a3cd46b8f562b4c58aa34
+"strip-json-comments@npm:5.0.3":
+  version: 5.0.3
+  resolution: "strip-json-comments@npm:5.0.3"
+  checksum: 10c0/daaf20b29f69fb51112698f4a9a662490dbb78d5baf6127c75a0a83c2ac6c078a8c0f74b389ad5e0519d6fc359c4a57cb9971b1ae201aef62ce45a13247791e0
   languageName: node
   linkType: hard
 
