@@ -1351,7 +1351,7 @@ __metadata:
     autoprefixer: "npm:^10.5.0"
     eslint: "npm:^10.0.0"
     eslint-plugin-chai-friendly: "npm:^1.2.0"
-    eslint-plugin-import-x: "npm:4.20.1"
+    eslint-plugin-import-x: "npm:4.20.4"
     globals: "npm:^17.6.0"
     htmlhint: "npm:^1.9.2"
     knip: "npm:^6.14.1"
@@ -1450,9 +1450,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-import-x@npm:4.20.1":
-  version: 4.20.1
-  resolution: "eslint-plugin-import-x@npm:4.20.1"
+"eslint-plugin-import-x@npm:4.20.4":
+  version: 4.20.4
+  resolution: "eslint-plugin-import-x@npm:4.20.4"
   dependencies:
     cjs-module-lexer: "npm:^2.2.1"
     comment-parser: "npm:^1.4.1"
@@ -1476,7 +1476,7 @@ __metadata:
       optional: true
     eslint-import-resolver-node:
       optional: true
-  checksum: 10c0/639784436acd3cddaae57472c68dda6bef403921b22521770cbb813d218acae58e655696f78a1a6ccfef1aa9a832c68f2e7ea0ed52f29ee5c995086077cae663
+  checksum: 10c0/1c2942ee44bf01eb369c93921d9e0dd30503ede3a205499579fd5c74bb6b39466f236a07540f44691049a42a95557104b42dc5bb1a4a6bc4fa550c7e47d6a30c
   languageName: node
   linkType: hard
 
