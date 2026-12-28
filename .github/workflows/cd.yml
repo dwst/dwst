@@ -37,6 +37,17 @@ jobs:
         run: |
           yarn build
           node tools/release.mjs overlay link
+      - name: Dereference root symlinks into real files
+        # GitHub Pages serves a symlink requested by its full path, but on
+        # 2026-12-28 a symlinked index.html came back as an empty 200 when
+        # requested through its directory (/ and /styleguide/). Commit copies.
+        run: |
+          cd release
+          for f in index.html service_worker.js styleguide/index.html; do
+            if [ -L "$f" ]; then
+              cp --remove-destination "$(readlink -f "$f")" "$f"
+            fi
+          done
       - name: Deploy to dwst.github.io
         run: |
           VERSION="$(git describe --tags)"
